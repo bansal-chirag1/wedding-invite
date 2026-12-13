@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chirag &amp; Adhisha — Royal Indian Wedding Celebration</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF6F0',
+            ivoryDark: '#F2EAE0',
+            maroon: '#6B1D2F',
+            maroonDark: '#4D1220',
+            gold: '#C59B27',
+            goldLight: '#E5C66B',
+            sage: '#6E7F6B',
+            marigold: '#D9822B',
+            charcoal: '#2C2224',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'royal': '0 12px 36px -8px rgba(107, 29, 47, 0.08), 0 4px 12px -4px rgba(197, 155, 39, 0.12)',
+            'gold-glow': '0 0 24px rgba(197, 155, 39, 0.25)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle Indian Jali / Mandala Watermark Pattern */
+    .bg-jali-pattern {
+      background-color: #FAF6F0;
+      background-image: radial-gradient(rgba(197, 155, 39, 0.14) 1px, transparent 1px),
+                        radial-gradient(rgba(107, 29, 47, 0.06) 1px, #FAF6F0 1px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF6F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C59B27;
+      border-radius: 9999px;
+    }
+
+    /* Ornamental Arch Border */
+    .mughal-arch {
+      border-radius: 220px 220px 24px 24px;
+    }
+
+    /* Smooth FAQ Accordion Transition */
+    .accordion-content {
+      transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+    }
+    .accordion-item.active .accordion-content {
+      max-height: 500px;
+      opacity: 1;
+    }
+    .accordion-item.active .accordion-icon {
+      transform: rotate(45deg);
+    }
+
+    /* Custom Checkbox Styling for Per-Event RSVP */
+    .event-checkbox:checked + .event-card-label {
+      border-color: #6B1D2F;
+      background-color: rgba(107, 29, 47, 0.04);
+      box-shadow: 0 6px 20px rgba(107, 29, 47, 0.1);
+    }
+    .event-checkbox:checked + .event-card-label .check-circle {
+      background-color: #6B1D2F;
+      border-color: #6B1D2F;
+      color: #FAF6F0;
+    }
+  </style>
+</head>
+<body class="bg-ivory text-charcoal font-sans antialiased selection:bg-maroon selection:text-ivory overflow-x-hidden">
+
+  <!-- ==================== STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-gold/25 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand / Monogram -->
+        <a href="#hero" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-full border border-gold flex items-center justify-center bg-maroon text-ivory font-serif text-lg font-semibold tracking-wider shadow-sm group-hover:scale-105 transition-transform">
+            C&amp;A
+          </div>
+          <div class="hidden sm:block">
+            <span class="font-serif text-xl font-semibold text-maroon tracking-wide block leading-none">Chirag &amp; Adhisha</span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-gold font-medium">Pushkar • Mar 2027</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-charcoal/85">
+          <a href="#welcome" class="hover:text-maroon transition-colors">Our Story</a>
+          <a href="#hosts" class="hover:text-maroon transition-colors">The Hosts</a>
+          <a href="#events" class="hover:text-maroon transition-colors">Celebrations</a>
+          <a href="#travel" class="hover:text-maroon transition-colors">Travel &amp; FAQ</a>
+          <a href="#rsvp" class="px-5 py-2.5 rounded-full bg-maroon text-ivory font-medium hover:bg-maroonDark transition-all shadow-sm hover:shadow-md">
+            RSVP Now
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <div class="flex items-center gap-3 md:hidden">
+          <a href="#rsvp" class="px-3.5 py-1.5 rounded-full bg-maroon text-ivory text-xs font-semibold tracking-wide">
+            RSVP
+          </a>
+          <button id="mobile-menu-btn" aria-label="Toggle Menu" class="p-2.5 rounded-xl text-maroon hover:bg-maroon/10 focus:outline-none">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory border-t border-gold/20 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#welcome" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-maroon/5 hover:text-maroon">Our Story &amp; Welcome</a>
+      <a href="#hosts" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-maroon/5 hover:text-maroon">The Hosts (Families)</a>
+      <a href="#events" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-maroon/5 hover:text-maroon">Events Schedule</a>
+      <a href="#travel" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-medium text-charcoal hover:bg-maroon/5 hover:text-maroon">Travel, Stay &amp; FAQ</a>
+      <div class="pt-2">
+        <a href="#rsvp" class="mobile-nav-link block w-full text-center px-5 py-3.5 rounded-full bg-maroon text-ivory font-semibold shadow-sm">
+          Confirm Your Presence (RSVP)
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 1. HERO SECTION ==================== -->
+  <section id="hero" class="relative min-h-[92vh] flex items-center justify-center py-14 px-4 sm:px-6 lg:px-8 bg-jali-pattern overflow-hidden">
+    <!-- Decorative Top-Left Corner Mandala SVG -->
+    <svg class="absolute -top-20 -left-20 w-72 h-72 sm:w-96 sm:h-96 text-gold/20 pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+      <circle cx="100" cy="100" r="72" stroke="currentColor" stroke-width="1.2"/>
+      <circle cx="100" cy="100" r="50" stroke="currentColor" stroke-width="0.8"/>
+      <path d="M100 10 C115 45, 155 45, 190 100 C155 115, 155 155, 100 190 C85 155, 45 155, 10 100 C45 85, 45 45, 100 10 Z" stroke="currentColor" stroke-width="0.9"/>
+      <path d="M100 28 C110 55, 145 55, 172 100 C145 110, 145 145, 100 172 C90 145, 55 145, 28 100 C55 90, 55 55, 100 28 Z" stroke="currentColor" stroke-width="0.8"/>
+    </svg>
+
+    <!-- Decorative Bottom-Right Corner Mandala SVG -->
+    <svg class="absolute -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 text-maroon/10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4"/>
+      <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M100 10 C115 45, 155 45, 190 100 C155 115, 155 155, 100 190 C85 155, 45 155, 10 100 C45 85, 45 45, 100 10 Z" stroke="currentColor" stroke-width="1"/>
+    </svg>
+
+    <!-- Main Ornamental Mughal Arch Card -->
+    <div class="relative z-10 max-w-3xl w-full mx-auto bg-ivory/90 backdrop-blur-sm border-2 border-gold/40 mughal-arch px-6 py-12 sm:px-14 sm:py-16 text-center shadow-royal">
+      <!-- Inner Gold Hairline Arch -->
+      <div class="absolute inset-2.5 sm:inset-3.5 border border-gold/30 mughal-arch pointer-events-none"></div>
+
+      <!-- Auspicious Sanskrit Invocation & Lotus Icon -->
+      <div class="flex flex-col items-center justify-center mb-5">
+        <!-- Lotus SVG Motif -->
+        <svg class="w-11 h-11 text-gold mb-2" viewBox="0 0 64 64" fill="none">
+          <path d="M32 10C32 10 22 24 22 36C22 43 26.5 48 32 48C37.5 48 42 43 42 36C42 24 32 10 32 10Z" stroke="currentColor" stroke-width="1.8" fill="rgba(197,155,39,0.12)"/>
+          <path d="M22 36C15 32 10 24 10 24C10 24 9 37 17 44C21 47.5 27 48 32 48" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M42 36C49 32 54 24 54 24C54 24 55 37 47 44C43 47.5 37 48 32 48" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M14 43C9 42 5 39 5 39C5 39 8 49 18 51C24 52 32 50 32 50" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M50 43C55 42 59 39 59 39C59 39 56 49 46 51C40 52 32 50 32 50" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="32" cy="55" r="2" fill="currentColor"/>
+        </svg>
+        <p class="text-maroon font-serif text-lg sm:text-xl font-semibold tracking-wide">
+          ॥ श्री गणेशाय नमः ॥
+        </p>
+        <p class="text-xs sm:text-sm uppercase tracking-[0.22em] text-charcoal/70 mt-1.5 font-medium">
+          With the blessings of our elders &amp; grandparents
+        </p>
+      </div>
+
+      <!-- Couple Names -->
+      <h1 class="font-serif text-5xl sm:text-7xl lg:text-[5.25rem] font-semibold text-maroon leading-[1.05] tracking-tight my-4">
+        Chirag <span class="block sm:inline font-normal italic text-gold text-4xl sm:text-6xl my-1 sm:my-0">&amp;</span> Adhisha
+      </h1>
+
+      <!-- Ornamental Gold Divider -->
+      <div class="flex items-center justify-center gap-3 my-6">
+        <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-r from-transparent to-gold"></span>
+        <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+        </svg>
+        <span class="h-[1px] w-14 sm:w-24 bg-gradient-to-l from-transparent to-gold"></span>
+      </div>
+
+      <!-- Dates & Location -->
+      <p class="font-serif text-2xl sm:text-3xl font-medium text-charcoal">
+        March 8 – 9, 2027
+      </p>
+      <a href="https://maps.app.goo.gl/gHLidvLNwAisPEDj6" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-sm sm:text-base text-charcoal/80 hover:text-maroon mt-1.5 font-medium tracking-wide transition-colors">
+        <span>Nature Retreat • Pushkar, Rajasthan</span>
+        <span class="text-gold text-xs">↗</span>
+      </a>
+
+      <!-- Live Countdown Timer -->
+      <div id="countdown" class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto mt-8 mb-9">
+        <div class="bg-ivoryDark/80 border border-gold/30 rounded-2xl py-3 px-2">
+          <span id="days" class="font-serif text-2xl sm:text-3xl font-bold text-maroon block leading-none">--</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70 mt-1 block">Days</span>
+        </div>
+        <div class="bg-ivoryDark/80 border border-gold/30 rounded-2xl py-3 px-2">
+          <span id="hours" class="font-serif text-2xl sm:text-3xl font-bold text-maroon block leading-none">--</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70 mt-1 block">Hours</span>
+        </div>
+        <div class="bg-ivoryDark/80 border border-gold/30 rounded-2xl py-3 px-2">
+          <span id="mins" class="font-serif text-2xl sm:text-3xl font-bold text-maroon block leading-none">--</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70 mt-1 block">Mins</span>
+        </div>
+        <div class="bg-ivoryDark/80 border border-gold/30 rounded-2xl py-3 px-2">
+          <span id="secs" class="font-serif text-2xl sm:text-3xl font-bold text-maroon block leading-none">--</span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-widest text-charcoal/70 mt-1 block">Secs</span>
+        </div>
+      </div>
+
+      <!-- Primary & Secondary CTA Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
+        <a href="#rsvp" class="w-full sm:w-auto px-8 py-4 rounded-full bg-maroon text-ivory font-semibold text-sm sm:text-base tracking-wide hover:bg-maroonDark transition-all shadow-md hover:shadow-lg">
+          RSVP for Celebrations
+        </a>
+        <a href="#events" class="w-full sm:w-auto px-8 py-4 rounded-full border border-maroon/40 text-maroon font-semibold text-sm sm:text-base tracking-wide hover:bg-maroon/5 transition-all">
+          Explore Schedule
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. COUPLE STORY & WELCOME NOTE ==================== -->
+  <section id="welcome" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-ivory relative">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <!-- Editorial Framed Couple Portrait -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm">
+            <div class="absolute -inset-3 border border-gold/50 mughal-arch translate-x-2 translate-y-2 pointer-events-none"></div>
+            <div class="relative overflow-hidden mughal-arch border-2 border-gold/60 shadow-royal bg-ivoryDark aspect-[4/5]">
+              <img
+                id="couple-portrait-img"
+                src="./PHOTO-2026-08-17-01-28-21.jpg"
+                alt="Chirag and Adhisha together in festive attire"
+                data-fallback="https://placehold.co/600x750/6B1D2F/FAF6F0?text=Chirag+%26+Adhisha"
+                onerror="this.onerror=null; this.src=this.dataset.fallback;"
+                style="object-fit: cover; object-position: center 20%;"
+                class="w-full h-full hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            <div class="mt-4 text-center">
+              <span class="inline-block px-4 py-1 rounded-full bg-ivoryDark border border-gold/30 text-xs font-medium text-maroon tracking-wider uppercase">
+                Two Souls • One Sacred Journey
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Welcome Letter & Story -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Our Story &amp; Invitation</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-maroon mt-2 leading-tight">
+            A Celebration of Love, Tradition &amp; Togetherness
+          </h2>
+
+          <div class="flex items-center justify-center lg:justify-start gap-2.5 my-5">
+            <span class="w-12 h-[1.5px] bg-gold"></span>
+            <span class="w-2 h-2 rotate-45 bg-maroon"></span>
+            <span class="w-12 h-[1.5px] bg-gold"></span>
+          </div>
+
+          <p class="text-charcoal/85 text-base sm:text-lg leading-relaxed mb-4">
+            From effortless conversations and shared dreams to building a life rooted in laughter and mutual respect, our journey together has been nothing short of magical.
+          </p>
+          <p class="text-charcoal/85 text-base sm:text-lg leading-relaxed mb-6">
+            With immense joy and gratitude, both of our families invite you to the serene Aravalli foothills at <strong class="text-maroon font-semibold">Nature Retreat, Pushkar</strong>, for two unforgettable days of sunlit festivities, soulful music, sacred vows, and heartfelt hospitality.
+          </p>
+
+          <!-- Quote Box -->
+          <div class="bg-ivoryDark/70 border-l-4 border-gold rounded-r-2xl p-5 text-left">
+            <p class="font-serif italic text-xl sm:text-2xl text-maroon">
+              “Your presence, laughter, and blessings are the most cherished gifts we could ever ask for as we begin this new chapter.”
+            </p>
+            <p class="text-xs uppercase tracking-widest text-charcoal/70 mt-2 font-semibold">
+              — Warmly, The Families of Chirag &amp; Adhisha
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. THE HOSTS (FAMILY INTRODUCTIONS) ==================== -->
+  <section id="hosts" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-ivoryDark/60 border-y border-gold/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">With Warmest Regards</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-maroon mt-2">The Hosts</h2>
+        <p class="text-charcoal/75 mt-3 text-sm sm:text-base">
+          Together with our beloved grandparents, parents, and siblings, we eagerly await welcoming you to Pushkar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+        <!-- Groom's Family (Ladkewale) -->
+        <div class="bg-ivory rounded-3xl p-7 sm:p-10 border border-gold/35 shadow-royal relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-maroon/5 rounded-bl-full pointer-events-none"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3.5 py-1 rounded-full bg-maroon text-ivory text-xs font-semibold tracking-wider uppercase">
+              Ladkewale • Groom’s Family
+            </span>
+            <span class="font-serif italic text-gold text-lg">Chirag’s Side</span>
+          </div>
+
+          <h3 class="font-serif text-3xl font-semibold text-maroon mb-4">
+            The Bansal Family
+          </h3>
+
+          <div class="space-y-4 text-sm sm:text-base text-charcoal/85">
+            <div class="pb-3 border-b border-gold/20">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Grandparents (Forever in Our Hearts &amp; Blessings)</p>
+              <p class="font-medium text-charcoal mt-0.5">Late Shri Hari Prasad Ji Bansal &amp; Late Shrimati Kamal Devi Bansal</p>
+            </div>
+            <div class="pb-3 border-b border-gold/20">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Parents of the Groom</p>
+              <p class="font-semibold text-maroon text-lg mt-0.5">Mr. Ravindra Bansal &amp; Mrs. Renu Bansal</p>
+              <p class="text-xs sm:text-sm text-charcoal/70 mt-1">Eagerly awaiting to welcome all guests with warmth and celebrate Chirag’s Baraat in grand style.</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Sibling</p>
+              <p class="font-medium text-charcoal mt-0.5">Mr. Abhishek Bansal</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bride's Family (Ladkiwale) -->
+        <div class="bg-ivory rounded-3xl p-7 sm:p-10 border border-gold/35 shadow-royal relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-28 h-28 bg-gold/10 rounded-bl-full pointer-events-none"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="px-3.5 py-1 rounded-full bg-gold text-charcoal text-xs font-semibold tracking-wider uppercase">
+              Ladkiwale • Bride’s Family
+            </span>
+            <span class="font-serif italic text-maroon text-lg">Adhisha’s Side</span>
+          </div>
+
+          <h3 class="font-serif text-3xl font-semibold text-maroon mb-4">
+            The Gupta Family
+          </h3>
+
+          <div class="space-y-4 text-sm sm:text-base text-charcoal/85">
+            <div class="pb-3 border-b border-gold/20">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Grandparents</p>
+              <p class="font-medium text-charcoal mt-0.5">Baba &amp; Dadi</p>
+            </div>
+            <div class="pb-3 border-b border-gold/20">
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Parents of the Bride</p>
+              <p class="font-semibold text-maroon text-lg mt-0.5">Mr. Rajendar Gupta &amp; Mrs. Seema Gupta</p>
+              <p class="text-xs sm:text-sm text-charcoal/70 mt-1">Counting down the moments to welcome you to Pushkar with open arms and joyous festivities.</p>
+            </div>
+            <div>
+              <p class="text-xs uppercase tracking-wider text-gold font-semibold">Sibling</p>
+              <p class="font-medium text-charcoal mt-0.5">Mr. Ripunj Gupta</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. WEDDING EVENTS SCHEDULE ==================== -->
+  <section id="events" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-ivory">
+    <div class="max-w-6xl mx-auto">
+      <!-- Section Heading -->
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Two Days of Festivities</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-maroon mt-2">Wedding Celebrations</h2>
+        <p class="text-charcoal/75 mt-3 text-sm sm:text-base">
+          Filter by day or browse all five celebrations at Nature Retreat, Pushkar. Dress codes and map links are included below.
+        </p>
+      </div>
+
+      <!-- Day Filter Tabs -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-12" role="tablist">
+        <button data-day="all" class="day-filter-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-maroon text-ivory shadow-sm">
+          All Events (5)
+        </button>
+        <button data-day="day1" class="day-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-ivoryDark text-charcoal hover:bg-maroon/10">
+          Day 1 · Mon, 8 Mar
+        </button>
+        <button data-day="day2" class="day-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition-all bg-ivoryDark text-charcoal hover:bg-maroon/10">
+          Day 2 · Tue, 9 Mar
+        </button>
+      </div>
+
+      <!-- Events Cards Grid -->
+      <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Event 1: Engagement -->
+        <article data-day="day1" class="event-item bg-ivory rounded-3xl border border-gold/35 p-7 shadow-royal flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sage via-emerald-500 to-sage"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 text-xs font-semibold">Mon, 8 Mar 2027</span>
+              <span class="text-xs font-semibold text-sage uppercase tracking-wider">3:00 PM</span>
+            </div>
+            <h3 class="font-serif text-3xl font-semibold text-maroon">Engagement</h3>
+            <p class="font-serif italic text-lg text-sage mb-3">Ring Ceremony &amp; Afternoon Soirée</p>
+            <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
+              Kick off the wedding celebrations as Chirag &amp; Adhisha exchange rings surrounded by family blessings, refreshing welcome drinks, and acoustic melodies.
+            </p>
+
+            <div class="space-y-2.5 text-xs sm:text-sm bg-ivoryDark/70 p-4 rounded-2xl border border-gold/20 mb-6">
+              <div class="flex items-start gap-2.5">
+                <span class="text-maroon font-bold">📍</span>
+                <span><strong class="text-charcoal">Location:</strong> Nature Retreat, Pushkar</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-maroon font-bold">👗</span>
+                <span><strong class="text-charcoal">Dress Code:</strong> Jodhpuri Suit / Indian Wear, Saree &amp; Dress</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-2">
+            <a href="https://maps.app.goo.gl/gHLidvLNwAisPEDj6" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-full border border-maroon/30 text-maroon text-xs font-semibold hover:bg-maroon hover:text-ivory transition-colors">
+              View Map
+            </a>
+            <a href="#rsvp" class="flex-1 text-center py-2.5 px-4 rounded-full bg-maroon/10 text-maroon text-xs font-semibold hover:bg-maroon hover:text-ivory transition-colors">
+              RSVP Event
+            </a>
+          </div>
+        </article>
+
+        <!-- Event 2: Sangeet / DJ Night -->
+        <article data-day="day1" class="event-item bg-ivory rounded-3xl border border-gold/35 p-7 shadow-royal flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-maroon via-gold to-maroon"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-rose-100 text-maroon text-xs font-semibold">Mon, 8 Mar 2027</span>
+              <span class="text-xs font-semibold text-maroon uppercase tracking-wider">7:00 PM</span>
+            </div>
+            <h3 class="font-serif text-3xl font-semibold text-maroon">Sangeet / DJ Night</h3>
+            <p class="font-serif italic text-lg text-gold mb-3">A Night of Music, Dance &amp; Shimmer</p>
+            <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
+              Get ready for high-energy family dance performances, friendly Ladkewale vs. Ladkiwale face-offs, cocktails, and non-stop DJ beats under the Pushkar stars.
+            </p>
+
+            <div class="space-y-2.5 text-xs sm:text-sm bg-ivoryDark/70 p-4 rounded-2xl border border-gold/20 mb-6">
+              <div class="flex items-start gap-2.5">
+                <span class="text-maroon font-bold">📍</span>
+                <span><strong class="text-charcoal">Location:</strong> Nature Retreat, Pushkar</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-maroon font-bold">👗</span>
+                <span><strong class="text-charcoal">Dress Code:</strong> Blingy &amp; Glam</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-2">
+            <a href="https://maps.app.goo.gl/gHLidvLNwAisPEDj6" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-full border border-maroon/30 text-maroon text-xs font-semibold hover:bg-maroon hover:text-ivory transition-colors">
+              View Map
+            </a>
+            <a href="#rsvp" class="flex-1 text-center py-2.5 px-4 rounded-full bg-maroon/10 text-maroon text-xs font-semibold hover:bg-maroon hover:text-ivory transition-colors">
+              RSVP Event
+            </a>
+          </div>
+        </article>
+
+        <!-- Event 3: Haldi / Carnival -->
+        <article data-day="day2" class="event-item bg-ivory rounded-3xl border border-gold/35 p-7 shadow-royal flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-marigold via-yellow-400 to-marigold"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-semibold">Tue, 9 Mar 2027</span>
+              <span class="text-xs font-semibold text-marigold uppercase tracking-wider">10:00 AM</span>
+            </div>
+            <h3 class="font-serif text-3xl font-semibold text-maroon">Haldi / Carnival</h3>
+            <p class="font-serif italic text-lg text-marigold mb-3">Marigold Showers &amp; Festive Carnival</p>
+            <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
+              A vibrant morning carnival filled with organic turmeric blessings, flower petal showers, dhol beats, fun games, and chilled festive refreshments.
+            </p>
+
+            <div class="space-y-2.5 text-xs sm:text-sm bg-ivoryDark/70 p-4 rounded-2xl border border-gold/20 mb-6">
+              <div class="flex items-start gap-2.5">
+                <span class="text-maroon font-bold">📍</span>
+                <span><strong class="text-charcoal">Location:</strong> Nature Retreat, Pushkar</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-maroon font-bold">👗</span>
+                <span><strong class="text-charcoal">Dress Code:</strong> Bright Colour Outfits</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-2">
+            <a href="https://maps.app.goo.gl/gHLidvLNwAisPEDj6" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-full border border-maroon/30 text-maroon text-xs font-semibold hover:bg-maroon hover:text-ivory transition-colors">
+              View Map
+            </a>
+            <a href="#rsvp" class="flex-1 text-center py-2.5 px-4 rounded-full bg-maroon/10 text-maroon text-xs font-semibold hover:bg-maroon hover:text-ivory transition-colors">
+              RSVP Event
+            </a>
+          </div>
+        </article>
+
+        <!-- Event 4: Baraat & Wedding Ceremony (Highlighted Royal Card) -->
+        <article data-day="day2" class="event-item lg:col-span-2 bg-maroon text-ivory rounded-3xl border-2 border-gold p-7 sm:p-9 shadow-royal flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+          <!-- Subtle Mandala Accent -->
+          <svg class="absolute -right-12 -bottom-12 w-56 h-56 text-gold/10 pointer-events-none" viewBox="0 0 200 200" fill="none">
+            <circle cx="100" cy="100" r="85" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="100" cy="100" r="60" stroke="currentColor" stroke-width="1"/>
+            <path d="M100 15L115 85L185 100L115 115L100 185L85 115L15 100L85 85L100 15Z" stroke="currentColor" stroke-width="1"/>
+          </svg>
+
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="px-3.5 py-1 rounded-full bg-gold text-charcoal text-xs font-bold tracking-wide uppercase">
+                Tue, 9 Mar 2027 • The Auspicious Union
+              </span>
+              <span class="text-xs sm:text-sm font-semibold text-goldLight uppercase tracking-wider">
+                6:00 PM Onwards
+              </span>
+            </div>
+
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">Baraat &amp; Wedding Ceremony</h3>
+            <p class="font-serif italic text-xl text-goldLight mb-4">Royal Procession, Varmala &amp; Sacred Pheras</p>
+            <p class="text-sm sm:text-base text-ivory/85 leading-relaxed mb-6 max-w-2xl">
+              Join Chirag’s celebratory Baraat procession arriving with music and dancing, followed by the warm Milni welcome, Varmala garland exchange, and the sacred Saptapadi vows at Nature Retreat.
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-maroonDark/70 p-4 rounded-2xl border border-gold/30 mb-6">
+              <div class="flex items-start gap-2.5">
+                <span class="text-goldLight font-bold">📍</span>
+                <span><strong class="text-goldLight">Location:</strong> Nature Retreat, Pushkar</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-goldLight font-bold">👗</span>
+                <span><strong class="text-goldLight">Dress Code:</strong> Royal Traditional Ethnic</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-3 pt-2 relative z-10">
+            <a href="https://maps.app.goo.gl/gHLidvLNwAisPEDj6" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto text-center py-3 px-6 rounded-full border border-goldLight/60 text-goldLight text-xs sm:text-sm font-semibold hover:bg-goldLight hover:text-charcoal transition-colors">
+              View Venue Location
+            </a>
+            <a href="#rsvp" class="w-full sm:w-auto text-center py-3 px-7 rounded-full bg-gold text-charcoal text-xs sm:text-sm font-bold hover:bg-goldLight transition-colors shadow-sm">
+              RSVP for Baraat &amp; Wedding
+            </a>
+          </div>
+        </article>
+
+        <!-- Event 5: Reception -->
+        <article data-day="day2" class="event-item bg-ivory rounded-3xl border border-gold/35 p-7 shadow-royal flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-charcoal via-gold to-charcoal"></div>
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-full bg-stone-200 text-charcoal text-xs font-semibold">Tue, 9 Mar 2027</span>
+              <span class="text-xs font-semibold text-maroon uppercase tracking-wider">6:00 PM Onwards</span>
+            </div>
+            <h3 class="font-serif text-3xl font-semibold text-maroon">Reception</h3>
+            <p class="font-serif italic text-lg text-gold mb-3">Evening Gala Dinner &amp; Blessings</p>
+            <p class="text-sm text-charcoal/80 leading-relaxed mb-5">
+              Following the wedding rituals, celebrate the newlyweds with a royal dinner spread, heartfelt speeches, live music, and toasts under the night sky.
+            </p>
+
+            <div class="space-y-2.5 text-xs sm:text-sm bg-ivoryDark/70 p-4 rounded-2xl border border-gold/20 mb-6">
+              <div class="flex items-start gap-2.5">
+                <span class="text-maroon font-bold">📍</span>
+                <span><strong class="text-charcoal">Location:</strong> Nature Retreat, Pushkar</span>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="text-maroon font-bold">👗</span>
+                <span><strong class="text-charcoal">Dress Code:</strong> Royal Traditional Ethnic</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2.5 pt-2">
+            <a href="https://maps.app.goo.gl/gHLidvLNwAisPEDj6" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2.5 px-4 rounded-full border border-maroon/30 text-maroon text-xs font-semibold hover:bg-maroon hover:text-ivory transition-colors">
+              View Map
+            </a>
+            <a href="#rsvp" class="flex-1 text-center py-2.5 px-4 rounded-full bg-maroon/10 text-maroon text-xs font-semibold hover:bg-maroon hover:text-ivory transition-colors">
+              RSVP Event
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. TRAVEL, STAY & GUEST GUIDE (FAQ) ==================== -->
+  <section id="travel" class="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 bg-ivoryDark/60 border-y border-gold/20">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Guest Hospitality</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-maroon mt-2">Travel, Stay &amp; Guide</h2>
+        <p class="text-charcoal/75 mt-3 text-sm sm:text-base">
+          Everything you need to plan a seamless, comfortable journey to Pushkar.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Column: Travel & Accommodation Cards -->
+        <div class="lg:col-span-5 space-y-6">
+          <!-- Venue & Airport Card -->
+          <div class="bg-ivory rounded-3xl p-7 border border-gold/30 shadow-royal">
+            <h3 class="font-serif text-2xl font-semibold text-maroon mb-4 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-full bg-maroon/10 text-maroon flex items-center justify-center text-sm">✈️</span>
+              Getting to Pushkar
+            </h3>
+            <ul class="space-y-4 text-sm text-charcoal/85">
+              <li>
+                <strong class="text-charcoal block">Nearest Airports:</strong>
+                Kishangarh Airport, Ajmer (KQH) — approx. 45 mins drive from the venue, or Jaipur International Airport (JAI) — approx. 2.5 hrs scenic highway drive.
+              </li>
+              <li>
+                <strong class="text-charcoal block">Nearest Railway Station:</strong>
+                Ajmer Junction (AII) — just 30 mins away from Nature Retreat, Pushkar with frequent Shatabdi and express trains from Delhi, Jaipur, and Mumbai.
+              </li>
+              <li>
+                <strong class="text-charcoal block">Venue Address:</strong>
+                Nature Retreat, Pushkar, Rajasthan • <a href="https://maps.app.goo.gl/gHLidvLNwAisPEDj6" target="_blank" rel="noopener noreferrer" class="text-maroon underline font-semibold hover:text-gold">Open in Google Maps</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Stay & Room Block Card -->
+          <div class="bg-ivory rounded-3xl p-7 border border-gold/30 shadow-royal">
+            <h3 class="font-serif text-2xl font-semibold text-maroon mb-3 flex items-center gap-2">
+              <span class="w-8 h-8 rounded-full bg-gold/20 text-maroon flex items-center justify-center text-sm">🏰</span>
+              Resort Accommodation
+            </h3>
+            <p class="text-sm text-charcoal/85 leading-relaxed mb-4">
+              Rooms have been reserved for our guests at <strong>Nature Retreat, Pushkar</strong>. Check-in begins at <strong>12:00 PM on Monday, March 8, 2027</strong>, with welcome refreshments waiting before the Engagement ceremony at 3:00 PM.
+            </p>
+            <div class="p-3.5 rounded-2xl bg-ivoryDark border border-gold/25 text-xs text-charcoal/80">
+              <strong class="text-maroon">Hospitality Desk Code:</strong> <span class="font-mono font-semibold">CHIRAGADHISHA27</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Guest FAQ Accordion -->
+        <div class="lg:col-span-7 bg-ivory rounded-3xl p-7 sm:p-9 border border-gold/30 shadow-royal">
+          <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-maroon mb-6">
+            Frequently Asked Questions &amp; Ritual Guide
+          </h3>
+
+          <div class="divide-y divide-gold/25" id="faq-accordion">
+            <!-- FAQ 1 -->
+            <div class="accordion-item py-4 active">
+              <button type="button" class="accordion-trigger w-full flex items-center justify-between text-left gap-4 py-1 focus:outline-none">
+                <span class="font-semibold text-charcoal text-base sm:text-lg">What are the dietary and meal options available?</span>
+                <span class="accordion-icon w-7 h-7 rounded-full bg-maroon/10 text-maroon flex items-center justify-center font-bold text-lg transition-transform duration-300 shrink-0">+</span>
+              </button>
+              <div class="accordion-content">
+                <p class="pt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                  Every celebration will feature curated live counters with Pure Vegetarian, strict Jain (no root vegetables), Vegan, Gluten-Free, and Non-Vegetarian delicacies. Please indicate your preference in the RSVP form below so our chefs can prepare accordingly.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 2 -->
+            <div class="accordion-item py-4">
+              <button type="button" class="accordion-trigger w-full flex items-center justify-between text-left gap-4 py-1 focus:outline-none">
+                <span class="font-semibold text-charcoal text-base sm:text-lg">What is the weather like in Pushkar in early March?</span>
+                <span class="accordion-icon w-7 h-7 rounded-full bg-maroon/10 text-maroon flex items-center justify-center font-bold text-lg transition-transform duration-300 shrink-0">+</span>
+              </button>
+              <div class="accordion-content">
+                <p class="pt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                  Early March in Pushkar brings gorgeous spring weather—warm, sunny afternoons (around 26°C–29°C) ideal for the Engagement and Haldi Carnival, and pleasant, breezy evenings (15°C–18°C). A light shawl or jacket is great for late-night Sangeet and Reception festivities outdoors.
+                </p>
+              </div>
+            </div>
+
+            <!-- FAQ 3 -->
+            <div class="accordion-item py-4">
+              <button type="button" class="accordion-trigger w-full flex items-center justify-between text-left gap-4 py-1 focus:outline-none">
+                <span class="font-semibold text-charcoal text-base sm:text-lg">Quick Ritual Guide: What happens during the celebrations?</span>
+                <span class="accordion-icon w-7 h-7 rounded-full bg-maroon/10 text-maroon flex items-center justify-center font-bold text-lg transition-transform duration-300 shrink-0">+</span>
+              </button>
+              <div class="accordion-content">
+                <div class="pt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed space-y-2">
+                  <p>Here is a quick snapshot of the traditions you’ll experience across the two days:</p>
+                  <ul class="list-disc pl-5 space-y-1 text-sm">
+                    <li><strong>Haldi / Carnival:</strong> A joyful morning ritual where turmeric paste is applied to the bride and groom for a wedding glow and good fortune.</li>
+                    <li><strong>Baraat &amp; Milni:</strong> Chirag’s festive procession with music and dancing, greeted warmly by Adhisha’s family.</li>
+                    <li><strong>Varmala &amp; Pheras:</strong> Exchange of floral garlands followed by sacred vows around the holy fire (Agni).</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- FAQ 4 -->
+            <div class="accordion-item py-4">
+              <button type="button" class="accordion-trigger w-full flex items-center justify-between text-left gap-4 py-1 focus:outline-none">
+                <span class="font-semibold text-charcoal text-base sm:text-lg">Will turban tying (Safa) and saree draping assistance be provided?</span>
+                <span class="accordion-icon w-7 h-7 rounded-full bg-maroon/10 text-maroon flex items-center justify-center font-bold text-lg transition-transform duration-300 shrink-0">+</span>
+              </button>
+              <div class="accordion-content">
+                <p class="pt-3 text-sm sm:text-base text-charcoal/80 leading-relaxed">
+                  Yes! Complimentary Safa (royal Rajasthani turban) tying stations will be open at the resort lobby before the Baraat, and professional saree/dupatta draping stylists will be available on call for all resident guests.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. INTERACTIVE PER-EVENT RSVP FORM ==================== -->
+  <section id="rsvp" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-jali-pattern">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">Kindly Respond By February 15, 2027</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-maroon mt-2">Confirm Your Presence</h2>
+        <p class="text-charcoal/80 mt-3 text-sm sm:text-base">
+          Please let us know which celebrations at Nature Retreat, Pushkar you will be joining so we can tailor your stay and dining preferences.
+        </p>
+      </div>
+
+      <!-- RSVP Form Card -->
+      <div id="rsvp-form-container" class="bg-ivory rounded-3xl border-2 border-gold/40 p-6 sm:p-10 lg:p-12 shadow-royal">
+        <form id="wedding-rsvp-form" class="space-y-8" novalidate>
+          <!-- Inline Validation Banner -->
+          <div id="rsvp-error-banner" class="hidden p-4 rounded-2xl bg-rose-50 border border-maroon/40 text-maroon text-sm font-medium">
+            Please complete your name, contact details, and select at least one celebration to RSVP.
+          </div>
+
+          <!-- Step 1: Guest Details -->
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-maroon mb-4 pb-2 border-b border-gold/25">
+              1. Guest Details
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="guest-name" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  id="guest-name"
+                  required
+                  placeholder="e.g., Rohan Verma"
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivoryDark/60 border border-gold/35 text-charcoal placeholder-charcoal/40 focus:outline-none focus:border-maroon focus:bg-ivory transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="guest-contact" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">
+                  WhatsApp Number or Email *
+                </label>
+                <input
+                  type="text"
+                  id="guest-contact"
+                  required
+                  placeholder="e.g., +91 98765 43210 or name@email.com"
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivoryDark/60 border border-gold/35 text-charcoal placeholder-charcoal/40 focus:outline-none focus:border-maroon focus:bg-ivory transition-colors"
+                />
+              </div>
+
+              <div>
+                <label for="guest-side" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">
+                  Whose Side Are You Celebrating With?
+                </label>
+                <select
+                  id="guest-side"
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivoryDark/60 border border-gold/35 text-charcoal focus:outline-none focus:border-maroon focus:bg-ivory transition-colors"
+                >
+                  <option value="Groom's Side (Ladkewale — Chirag)">Groom’s Side (Ladkewale — Chirag)</option>
+                  <option value="Bride's Side (Ladkiwale — Adhisha)">Bride’s Side (Ladkiwale — Adhisha)</option>
+                  <option value="Mutual Friend">Mutual Friend of Both</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="guest-count" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">
+                  Number of Guests Attending
+                </label>
+                <select
+                  id="guest-count"
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivoryDark/60 border border-gold/35 text-charcoal focus:outline-none focus:border-maroon focus:bg-ivory transition-colors"
+                >
+                  <option value="1 Guest">1 Guest (Just Me)</option>
+                  <option value="2 Guests" selected>2 Guests (Couple / +1)</option>
+                  <option value="3 Guests">3 Guests (Family)</option>
+                  <option value="4 Guests">4 Guests (Family)</option>
+                  <option value="5+ Guests">5+ Guests (Extended Family)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2: Per-Event Attendance Selection -->
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-2 border-b border-gold/25">
+              <h3 class="font-serif text-2xl font-semibold text-maroon">
+                2. Select Events You Will Attend *
+              </h3>
+              <button
+                type="button"
+                id="select-all-events-btn"
+                class="px-4 py-1.5 rounded-full bg-gold/20 hover:bg-gold/35 text-maroon text-xs font-bold tracking-wide transition-colors"
+              >
+                ✓ Select All 5 Events
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <!-- Engagement Checkbox -->
+              <label class="cursor-pointer block">
+                <input type="checkbox" name="rsvp-events" value="Engagement (Mon, 8 Mar 2027 · 3:00 PM)" class="event-checkbox sr-only" checked />
+                <div class="event-card-label p-4 rounded-2xl border border-gold/35 bg-ivoryDark/40 hover:border-maroon/50 transition-all flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-serif text-xl font-semibold text-maroon block">Engagement</span>
+                    <span class="text-xs text-charcoal/70 block mt-0.5">Mon, 8 Mar 2027 · 3:00 PM</span>
+                  </div>
+                  <span class="check-circle w-6 h-6 rounded-full border border-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                </div>
+              </label>
+
+              <!-- Sangeet / DJ Night Checkbox -->
+              <label class="cursor-pointer block">
+                <input type="checkbox" name="rsvp-events" value="Sangeet / DJ Night (Mon, 8 Mar 2027 · 7:00 PM)" class="event-checkbox sr-only" checked />
+                <div class="event-card-label p-4 rounded-2xl border border-gold/35 bg-ivoryDark/40 hover:border-maroon/50 transition-all flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-serif text-xl font-semibold text-maroon block">Sangeet / DJ Night</span>
+                    <span class="text-xs text-charcoal/70 block mt-0.5">Mon, 8 Mar 2027 · 7:00 PM</span>
+                  </div>
+                  <span class="check-circle w-6 h-6 rounded-full border border-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                </div>
+              </label>
+
+              <!-- Haldi / Carnival Checkbox -->
+              <label class="cursor-pointer block">
+                <input type="checkbox" name="rsvp-events" value="Haldi / Carnival (Tue, 9 Mar 2027 · 10:00 AM)" class="event-checkbox sr-only" checked />
+                <div class="event-card-label p-4 rounded-2xl border border-gold/35 bg-ivoryDark/40 hover:border-maroon/50 transition-all flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-serif text-xl font-semibold text-maroon block">Haldi / Carnival</span>
+                    <span class="text-xs text-charcoal/70 block mt-0.5">Tue, 9 Mar 2027 · 10:00 AM</span>
+                  </div>
+                  <span class="check-circle w-6 h-6 rounded-full border border-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                </div>
+              </label>
+
+              <!-- Baraat & Wedding Checkbox -->
+              <label class="cursor-pointer block">
+                <input type="checkbox" name="rsvp-events" value="Baraat & Wedding (Tue, 9 Mar 2027 · 6:00 PM)" class="event-checkbox sr-only" checked />
+                <div class="event-card-label p-4 rounded-2xl border border-gold/35 bg-ivoryDark/40 hover:border-maroon/50 transition-all flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-serif text-xl font-semibold text-maroon block">Baraat &amp; Wedding</span>
+                    <span class="text-xs text-charcoal/70 block mt-0.5">Tue, 9 Mar 2027 · 6:00 PM</span>
+                  </div>
+                  <span class="check-circle w-6 h-6 rounded-full border border-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                </div>
+              </label>
+
+              <!-- Reception Checkbox -->
+              <label class="cursor-pointer block sm:col-span-2 lg:col-span-2">
+                <input type="checkbox" name="rsvp-events" value="Reception (Tue, 9 Mar 2027 · 6:00 PM)" class="event-checkbox sr-only" checked />
+                <div class="event-card-label p-4 rounded-2xl border border-gold/35 bg-ivoryDark/40 hover:border-maroon/50 transition-all flex items-start justify-between gap-3">
+                  <div>
+                    <span class="font-serif text-xl font-semibold text-maroon block">Reception</span>
+                    <span class="text-xs text-charcoal/70 block mt-0.5">Tue, 9 Mar 2027 · 6:00 PM Onwards • Nature Retreat, Pushkar</span>
+                  </div>
+                  <span class="check-circle w-6 h-6 rounded-full border border-gold flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Step 3: Dietary & Blessing Note -->
+          <div>
+            <h3 class="font-serif text-2xl font-semibold text-maroon mb-4 pb-2 border-b border-gold/25">
+              3. Dining Preferences &amp; Blessings
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label for="dietary-pref" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">
+                  Dietary Preference
+                </label>
+                <select
+                  id="dietary-pref"
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivoryDark/60 border border-gold/35 text-charcoal focus:outline-none focus:border-maroon focus:bg-ivory transition-colors"
+                >
+                  <option value="Pure Vegetarian">Pure Vegetarian</option>
+                  <option value="Jain (No Root Vegetables)">Jain (No Root Vegetables)</option>
+                  <option value="Non-Vegetarian">Non-Vegetarian</option>
+                  <option value="Vegan / Gluten-Free">Vegan / Gluten-Free</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="song-request" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">
+                  Sangeet / DJ Song Request (Optional)
+                </label>
+                <input
+                  type="text"
+                  id="song-request"
+                  placeholder="e.g., Gallan Goodiyaan / Kesariya"
+                  class="w-full px-4 py-3.5 rounded-xl bg-ivoryDark/60 border border-gold/35 text-charcoal placeholder-charcoal/40 focus:outline-none focus:border-maroon focus:bg-ivory transition-colors"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="blessing-note" class="block text-xs uppercase tracking-wider font-semibold text-charcoal/80 mb-2">
+                Blessings, Travel Arrival Note, or Allergies (Optional)
+              </label>
+              <textarea
+                id="blessing-note"
+                rows="3"
+                placeholder="Write a warm note for Chirag & Adhisha, or let us know your arrival details..."
+                class="w-full px-4 py-3 rounded-xl bg-ivoryDark/60 border border-gold/35 text-charcoal placeholder-charcoal/40 focus:outline-none focus:border-maroon focus:bg-ivory transition-colors"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full py-4 px-8 rounded-full bg-maroon text-ivory font-semibold text-base tracking-wide hover:bg-maroonDark transition-all shadow-md hover:shadow-lg cursor-pointer"
+            >
+              Send RSVP &amp; Blessings
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RSVP Confirmation Summary Card (Hidden until submitted) -->
+      <div id="rsvp-confirmation-card" class="hidden bg-ivory rounded-3xl border-2 border-gold p-8 sm:p-12 shadow-royal text-center">
+        <div class="w-16 h-16 rounded-full bg-maroon text-goldLight flex items-center justify-center mx-auto mb-5 text-2xl font-serif font-bold shadow-md">
+          ✓
+        </div>
+        <span class="text-xs uppercase tracking-[0.25em] text-gold font-semibold">RSVP Confirmed</span>
+        <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-maroon mt-2">
+          Thank You, <span id="conf-name">Guest</span>!
+        </h3>
+        <p class="text-charcoal/80 mt-2 max-w-lg mx-auto text-sm sm:text-base">
+          Your presence means the world to Chirag &amp; Adhisha and both families. We have recorded your celebration itinerary below:
+        </p>
+
+        <!-- Summary Box -->
+        <div id="conf-summary-box" class="max-w-xl mx-auto my-7 bg-ivoryDark/80 border border-gold/35 rounded-2xl p-6 text-left space-y-3 text-sm">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Copy & Edit Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <button
+            type="button"
+            id="copy-rsvp-btn"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-maroon text-ivory text-sm font-semibold hover:bg-maroonDark transition-colors"
+          >
+            Copy Confirmation Details
+          </button>
+          <button
+            type="button"
+            id="edit-rsvp-btn"
+            class="w-full sm:w-auto px-7 py-3.5 rounded-full border border-maroon/40 text-maroon text-sm font-semibold hover:bg-maroon/5 transition-colors"
+          >
+            Modify Response
+          </button>
+        </div>
+        <p id="copy-feedback" class="text-xs text-sage font-semibold mt-3 hidden">
+          ✓ Confirmation details copied to your clipboard!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. FOOTER ==================== -->
+  <footer class="bg-maroon text-ivory pt-16 pb-12 px-4 sm:px-6 lg:px-8 border-t-4 border-gold">
+    <div class="max-w-5xl mx-auto text-center">
+      <!-- Monogram Crest -->
+      <div class="w-16 h-16 rounded-full border-2 border-gold flex items-center justify-center mx-auto mb-4 bg-maroonDark font-serif text-2xl font-semibold text-goldLight tracking-wider">
+        C&amp;A
+      </div>
+
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ivory">
+        Chirag &amp; Adhisha
+      </h2>
+      <p class="text-goldLight font-medium tracking-widest uppercase text-xs sm:text-sm mt-1.5">
+        #ChiragKiAdhisha • March 8–9, 2027 • Nature Retreat, Pushkar
+      </p>
+
+      <!-- Family Coordinators Contact -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto my-9 text-left">
+        <div class="bg-maroonDark/70 border border-gold/25 rounded-2xl p-4">
+          <p class="text-xs uppercase tracking-wider text-goldLight font-semibold">Groom’s Family Coordinator</p>
+          <p class="font-medium text-ivory mt-1">Chirag’s Family Desk</p>
+          <a href="tel:+919811000001" class="text-xs text-ivory/80 hover:text-goldLight transition-colors">+91 98110 00001</a>
+        </div>
+        <div class="bg-maroonDark/70 border border-gold/25 rounded-2xl p-4">
+          <p class="text-xs uppercase tracking-wider text-goldLight font-semibold">Bride’s Family Coordinator</p>
+          <p class="font-medium text-ivory mt-1">Adhisha’s Family Desk</p>
+          <a href="tel:+919820000002" class="text-xs text-ivory/80 hover:text-goldLight transition-colors">+91 98200 00002</a>
+        </div>
+      </div>
+
+      <div class="h-[1px] w-full max-w-md mx-auto bg-gold/25 mb-6"></div>
+
+      <p class="font-serif italic text-lg text-goldLight/90">
+        “शुभ विवाह — With love, light, and eternal gratitude.”
+      </p>
+      <p class="text-xs text-ivory/60 mt-2">
+        Crafted with love for Chirag &amp; Adhisha’s Wedding Celebrations at Nature Retreat, Pushkar
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu() {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden', !isHidden);
+        iconClose.classList.toggle('hidden', isHidden);
+      }
+
+      mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (!mobileMenu.classList.contains('hidden')) {
+            toggleMobileMenu();
+          }
+        });
+      });
+
+      // 2. Live Countdown Timer (Target: March 8, 2027 at 3:00 PM IST = 09:30 UTC)
+      // Uses Date.UTC(year, monthIndex 0-11, day, hour, minute, second) for 100% Safari/WebView compatibility
+      const targetTimestamp = Date.UTC(2027, 2, 8, 9, 30, 0);
+
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minsEl = document.getElementById('mins');
+      const secsEl = document.getElementById('secs');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, targetTimestamp - now);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((diff / 1000 / 60) % 60);
+        const secs = Math.floor((diff / 1000) % 60);
+
+        if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+        if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+        if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
+        if (secsEl) secsEl.textContent = String(secs).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // 3. Events Day Filter Tabs
+      const filterBtns = document.querySelectorAll('.day-filter-btn');
+      const eventItems = document.querySelectorAll('.event-item');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selectedDay = btn.getAttribute('data-day');
+
+          // Update active button styles
+          filterBtns.forEach(b => {
+            b.classList.remove('bg-maroon', 'text-ivory', 'shadow-sm');
+            b.classList.add('bg-ivoryDark', 'text-charcoal');
+          });
+          btn.classList.remove('bg-ivoryDark', 'text-charcoal');
+          btn.classList.add('bg-maroon', 'text-ivory', 'shadow-sm');
+
+          // Filter event cards
+          eventItems.forEach(card => {
+            if (selectedDay === 'all' || card.getAttribute('data-day') === selectedDay) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      // 4. Guest Guide FAQ Accordion
+      const accordionTriggers = document.querySelectorAll('.accordion-trigger');
+      accordionTriggers.forEach(trigger => {
+        trigger.addEventListener('click', () => {
+          const item = trigger.closest('.accordion-item');
+          const isActive = item.classList.contains('active');
+
+          // Close all items
+          document.querySelectorAll('.accordion-item').forEach(el => el.classList.remove('active'));
+
+          // Open clicked item if it wasn't already open
+          if (!isActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+
+      // 5. Per-Event RSVP Form Logic
+      const rsvpForm = document.getElementById('wedding-rsvp-form');
+      const formContainer = document.getElementById('rsvp-form-container');
+      const confirmationCard = document.getElementById('rsvp-confirmation-card');
+      const errorBanner = document.getElementById('rsvp-error-banner');
+      const selectAllBtn = document.getElementById('select-all-events-btn');
+      const eventCheckboxes = document.querySelectorAll('input[name="rsvp-events"]');
+
+      // Select All Events quick toggle
+      selectAllBtn.addEventListener('click', () => {
+        const allChecked = Array.from(eventCheckboxes).every(cb => cb.checked);
+        eventCheckboxes.forEach(cb => {
+          cb.checked = !allChecked;
+        });
+        selectAllBtn.textContent = !allChecked ? '✓ All 5 Events Selected' : 'Select All 5 Events';
+      });
+
+      let latestSummaryText = '';
+
+      rsvpForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('guest-name').value.trim();
+        const contact = document.getElementById('guest-contact').value.trim();
+        const side = document.getElementById('guest-side').value;
+        const count = document.getElementById('guest-count').value;
+        const dietary = document.getElementById('dietary-pref').value;
+        const song = document.getElementById('song-request').value.trim();
+        const note = document.getElementById('blessing-note').value.trim();
+
+        const selectedEvents = Array.from(eventCheckboxes)
+          .filter(cb => cb.checked)
+          .map(cb => cb.value);
+
+        if (!name || !contact || selectedEvents.length === 0) {
+          errorBanner.classList.remove('hidden');
+          errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        errorBanner.classList.add('hidden');
+
+        // Populate confirmation summary
+        document.getElementById('conf-name').textContent = name;
+        const summaryBox = document.getElementById('conf-summary-box');
+
+        const eventsListHtml = selectedEvents
+          .map(ev => `<li class="flex items-center gap-2"><span class="text-maroon font-bold">✦</span><span>${ev}</span></li>`)
+          .join('');
+
+        summaryBox.innerHTML = `
+          <div class="flex justify-between border-b border-gold/20 pb-2">
+            <span class="text-charcoal/70">Guest &amp; Party:</span>
+            <span class="font-semibold text-charcoal">${name} (${count})</span>
+          </div>
+          <div class="flex justify-between border-b border-gold/20 pb-2">
+            <span class="text-charcoal/70">Family Side:</span>
+            <span class="font-semibold text-maroon">${side}</span>
+          </div>
+          <div class="flex justify-between border-b border-gold/20 pb-2">
+            <span class="text-charcoal/70">Dietary Preference:</span>
+            <span class="font-semibold text-charcoal">${dietary}</span>
+          </div>
+          <div class="pt-1">
+            <span class="text-charcoal/70 block mb-1.5 font-medium">Confirmed Celebrations (${selectedEvents.length}):</span>
+            <ul class="space-y-1 text-charcoal font-medium">${eventsListHtml}</ul>
+          </div>
+          ${song ? `<div class="border-t border-gold/20 pt-2"><span class="text-charcoal/70">Song Request:</span> <span class="font-medium text-charcoal">${song}</span></div>` : ''}
+          ${note ? `<div class="border-t border-gold/20 pt-2"><span class="text-charcoal/70">Note:</span> <span class="italic text-charcoal">${note}</span></div>` : ''}
+        `;
+
+        latestSummaryText = [
+          `RSVP Confirmation — Chirag & Adhisha Wedding (March 8–9, 2027 • Nature Retreat, Pushkar)`,
+          `Guest: ${name} (${count})`,
+          `Contact: ${contact}`,
+          `Side: ${side}`,
+          `Dietary: ${dietary}`,
+          `Attending Events: ${selectedEvents.join(', ')}`,
+          song ? `Song Request: ${song}` : '',
+          note ? `Note: ${note}` : ''
+        ].filter(Boolean).join('\n');
+
+        formContainer.classList.add('hidden');
+        confirmationCard.classList.remove('hidden');
+        confirmationCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // Copy confirmation to clipboard (using textarea fallback for iFrame compatibility)
+      const copyBtn = document.getElementById('copy-rsvp-btn');
+      const copyFeedback = document.getElementById('copy-feedback');
+
+      copyBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = latestSummaryText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          copyFeedback.classList.remove('hidden');
+          setTimeout(() => copyFeedback.classList.add('hidden'), 3500);
+        } catch (err) {
+          console.error('Copy failed', err);
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // Edit RSVP button
+      document.getElementById('edit-rsvp-btn').addEventListener('click', () => {
+        confirmationCard.classList.add('hidden');
+        formContainer.classList.remove('hidden');
+        formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+  </script>
+</body>
+</html>
